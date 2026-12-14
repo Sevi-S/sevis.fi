@@ -72,7 +72,12 @@ Drop them in the relevant directory (e.g. `html/devlog/`) and reference with an 
 - **TLS**: Let's Encrypt via Certbot
 - **OS**: (check VPS)
 - **Site root**: `/var/www/sevis.fi/html/`
-- **nginx config**: `/etc/nginx/sites-available/sevis.fi` (symlinked to sites-enabled)
+- **nginx config**: `/etc/nginx/conf.d/sevis.fi.conf` (copy in `nginx/`; the pipeline reloads nginx but does **not** copy this file, so edit on the VPS, then update the repo copy)
+- **Beta app**: `sevis.fi/beta/` is served from `/var/www/beta-site/` (outside `html/`), deployed by the `liftsquatch` repo on `v*` tags. The wipe step below does not touch it.
+
+## More infrastructure docs
+
+VPS, NAS, secrets, runbooks and history are in the private `vps-setup` repo (`INFRA.md`).
 
 ## Adding a subdomain
 
