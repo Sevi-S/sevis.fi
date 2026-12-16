@@ -1,5 +1,4 @@
-/* Fira Code: https://github.com/tonsky/FiraCode */
-@import url('https://cdn.staticdelivr.com/gfonts/css2?family=Fira+Code:wght@300..700&display=swap');
+/* Fira Code (self-hosted, see site.css @font-face and fonts/OFL.txt) */
 
 :root {
   --background: #1a170f;

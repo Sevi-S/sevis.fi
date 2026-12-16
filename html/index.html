@@ -2,81 +2,102 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Sevis — Developer</title>
+  <title>Sevis site</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CV and devlog of Severi (Sevi) Suonenlahti: DevOps engineer with a background in health technology and physics.">
+  <meta name="theme-color" content="#1a170f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a170f'/%3E%3Cpath d='M7 9l9 7-9 7' fill='none' stroke='%235fc4cb' stroke-width='3'/%3E%3Cpath d='M18 24h8' stroke='%2332858b' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preload" href="/fonts/FiraCode-VF.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/terminal.css">
-  <style>
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 3rem 2rem;
-    }
-    h2 {
-      margin-top: 2rem;
-      margin-bottom: 0.5rem;
-    }
-    ul {
-      padding-left: 1.2rem;
-    }
-    li {
-      margin-bottom: 0.4rem;
-    }
-
-  </style>
+  <link rel="stylesheet" href="/site.css">
 </head>
 <body class="terminal teal">
-	<header class="terminal-nav">
-  <div class="terminal-logo">
-    <div class="logo terminal-prompt">
-      <a href="/">sevis.fi</a>
+  <header class="terminal-nav">
+    <div class="terminal-logo">
+      <div class="logo terminal-prompt">
+        <a href="/">sevis.fi</a>
+      </div>
+      <nav class="terminal-menu" aria-label="Main">
+        <ul>
+          <li><a href="/" aria-current="page">CV</a></li>
+          <li><a href="/devlog/">Devlog</a></li>
+          <li><a href="https://github.com/Sevi-S">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/severi-sevi-suonenlahti-817223184/">LinkedIn</a></li>
+          <li><a href="mailto:sevi@sevis.fi">Contact</a></li>
+        </ul>
+      </nav>
     </div>
-    <nav class="terminal-menu">
-      <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/devlog/">Devlog</a></li>
-        <li><a href="https://github.com/Sevi-S">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/severi-sevi-suonenlahti-817223184/">LinkedIn</a></li>
-        <li><a href="mailto:sevi@sevis.fi">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
+  </header>
+
   <div class="container">
     <main>
-      <p>DevOps engineer with a background in health technology and physics. Based in Finland.</p>
+      <section class="hero" style="margin-top:0">
+        <p class="prompt"><span>$</span>whoami</p>
+        <h1>Severi “Sevi” Suonenlahti</h1>
+        <p class="tagline">DevOps engineer with a background in <em>health technology</em> and <em>physics</em>. Based in Finland.</p>
+        <ul class="btns">
+          <li><a href="mailto:sevi@sevis.fi">Email</a></li>
+          <li><a href="https://github.com/Sevi-S">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/severi-sevi-suonenlahti-817223184/">LinkedIn</a></li>
+          <li><a href="/devlog/">Devlog</a></li>
+        </ul>
+      </section>
 
-      <h2>Experience</h2>
-      <ul>
-        <li><strong>GE Healthcare</strong> — DevOps Engineer Consultant</li>
-        <li><strong>UMC+ Maastricht</strong> — Research at Clinical Neurophysiology, data analysis & development</li>
-      </ul>
+      <section>
+        <h2>Experience</h2>
+        <ul class="plain">
+          <li><span class="org">GE Healthcare</span> <span class="role">— DevOps Engineer Consultant</span></li>
+          <li><span class="org">UMC+ Maastricht</span> <span class="role">— Research at Clinical Neurophysiology, data analysis &amp; development</span></li>
+        </ul>
+      </section>
 
-      <h2>Education</h2>
-      <ul>
-        <li><strong>Aalto University</strong> — MSc Health Technology Engineering</li>
-        <li><strong>Maastricht University</strong> — BSc Physics & Computer Science</li>
-      </ul>
+      <section>
+        <h2>Education</h2>
+        <ul class="plain">
+          <li><span class="org">Aalto University</span> <span class="role">— MSc Health Technology Engineering</span></li>
+          <li><span class="org">Maastricht University</span> <span class="role">— BSc Physics &amp; Computer Science</span></li>
+        </ul>
+      </section>
 
-      <h2>Skills</h2>
-      <ul>
-        <li>Python, Bash, Ruby</li>
-        <li>Linux (openSUSE, Fedora)</li>
-        <li>CI/CD, GitLab, Ansible, Infrastructure as Code</li>
-        <li>Podman, Zabbix, HP Servers, HP iLO</li>
-      </ul>
+      <section>
+        <h2>Skills</h2>
+        <ul class="chips"><li>Python</li><li>Bash</li><li>Ruby</li></ul>
+        <ul class="chips"><li>Linux (openSUSE, Fedora)</li></ul>
+        <ul class="chips"><li>CI/CD</li><li>GitLab</li><li>Ansible</li><li>Infrastructure as Code</li></ul>
+        <ul class="chips"><li>Podman</li><li>Zabbix</li><li>HP Servers</li><li>HP iLO</li></ul>
+      </section>
 
-      <h2>Projects</h2>
-      <ul>
-        <li><strong>BigBrotherProMax</strong> — DIY sleep monitor using Raspberry Pi and off-the-shelf sensors. Tracks O2, heart rate, and sleep score. Masters course project at Aalto.</li>
-        <li><strong>EDFbrowser Gyroscope Plugin</strong> — BSc thesis. Built a plugin for the open-source EDFbrowser to overlay gyroscopic data onto EEG/ECG recordings for tremor analysis. Used at UMC+ Maastricht neurology department.</li>
-        <li><strong>Healer Autobattler</strong> — A gamedev project in Godot where you play as the healer in an autobattler. Includes a full CI/CD pipeline for automated testing and releases.</li>
-        <li><strong>Alarm Fatigue</strong> — A Biodesign startup tackling alarm fatigue in clinical environments. Started as a masters course at Aalto, continued with Biodesign Finland.</li>
-      </ul>
+      <section>
+        <h2>Projects</h2>
+        <div class="project">
+          <h3>BigBrotherProMax</h3>
+          <p>DIY sleep monitor using Raspberry Pi and off-the-shelf sensors. Tracks O2, heart rate, and sleep score. Masters course project at Aalto.</p>
+        </div>
+        <div class="project">
+          <h3>EDFbrowser Gyroscope Plugin</h3>
+          <p>BSc thesis. Built a plugin for the open-source EDFbrowser to overlay gyroscopic data onto EEG/ECG recordings for tremor analysis. Used at UMC+ Maastricht neurology department.</p>
+        </div>
+        <div class="project">
+          <h3>Healer Autobattler</h3>
+          <p>A gamedev project in Godot where you play as the healer in an autobattler. Includes a full CI/CD pipeline for automated testing and releases.</p>
+        </div>
+        <div class="project">
+          <h3>Alarm Fatigue</h3>
+          <p>A Biodesign startup tackling alarm fatigue in clinical environments. Started as a masters course at Aalto, continued with Biodesign Finland.</p>
+        </div>
+      </section>
 
-      <h2>This Site</h2>
-      <p>Static HTML and CSS on a Hetzner VPS. Deployed automatically via GitHub Actions on push to main. No frameworks, no JavaScript.</p>
-      <p>All content and ideas are original and human-written. Kiro was used for formatting and development assistance.</p>
+      <section>
+        <h2>This site</h2>
+        <p>Static HTML and CSS on a Hetzner VPS. Deployed automatically via GitHub Actions on push to main. No frameworks, no JavaScript.</p>
+        <p>All content and ideas are original and human-written. Kiro was used for formatting and development assistance.</p>
+      </section>
     </main>
+
+    <footer class="foot">
+      <span>sevis.fi</span>
+      <span>plain HTML + CSS &middot; <a href="https://github.com/Sevi-S/sevis.fi">source</a></span>
+    </footer>
   </div>
 </body>
 </html>

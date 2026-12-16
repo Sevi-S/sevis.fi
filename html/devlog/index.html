@@ -2,42 +2,35 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Devlog — sevis.fi</title>
+  <title>Devlog · Sevis site</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Devlog of Severi (Sevi) Suonenlahti: notes on side projects, games and infrastructure.">
+  <meta name="theme-color" content="#1a170f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a170f'/%3E%3Cpath d='M7 9l9 7-9 7' fill='none' stroke='%235fc4cb' stroke-width='3'/%3E%3Cpath d='M18 24h8' stroke='%2332858b' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preload" href="/fonts/FiraCode-VF.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/terminal.css">
-  <style>
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 5rem 2rem 3rem;
-    }
-    article {
-      border: 1px solid var(--accent);
-      padding: 1.5rem;
-      margin-bottom: 2rem;
-    }
-
-  </style>
+  <link rel="stylesheet" href="/site.css">
 </head>
 <body class="terminal teal">
-	<header class="terminal-nav">
-  <div class="terminal-logo">
-    <div class="logo terminal-prompt">
-      <a href="/">sevis.fi</a>
+  <header class="terminal-nav">
+    <div class="terminal-logo">
+      <div class="logo terminal-prompt">
+        <a href="/">sevis.fi</a>
+      </div>
+      <nav class="terminal-menu" aria-label="Main">
+        <ul>
+          <li><a href="/">CV</a></li>
+          <li><a href="/devlog/" aria-current="page">Devlog</a></li>
+          <li><a href="https://github.com/Sevi-S">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/severi-sevi-suonenlahti-817223184/">LinkedIn</a></li>
+          <li><a href="mailto:sevi@sevis.fi">Contact</a></li>
+        </ul>
+      </nav>
     </div>
-    <nav class="terminal-menu">
-      <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/devlog/">Devlog</a></li>
-        <li><a href="https://github.com/Sevi-S">GitHub</a></li>
-        <li><a href="https://www.linkedin.com/in/severi-sevi-suonenlahti-817223184/">LinkedIn</a></li>
-        <li><a href="mailto:sevi@sevis.fi">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
+  </header>
   <div class="container">
     <main>
+      <p class="prompt"><span>$</span>tail devlog</p>
       <h1>Devlog</h1>
 
       <article>
@@ -94,6 +87,11 @@ Push a tag   → run tests → export builds → create GitHub Release → post 
       <p>But the real win: my playtest friend gets a Discord ping with download links the moment I tag a release. No "hey can you download this zip I uploaded somewhere." Professional workflow, hobby project.</p>
       </article>
     </main>
+
+    <footer class="foot">
+      <span>sevis.fi</span>
+      <span>plain HTML + CSS &middot; <a href="https://github.com/Sevi-S/sevis.fi">source</a></span>
+    </footer>
   </div>
 </body>
 </html>
