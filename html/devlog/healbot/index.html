@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Heal Bot · Devlog · Sevis site</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Devlog for Heal Bot, a healer-only RPG built in Godot 4.">
+  <meta name="theme-color" content="#1a170f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a170f'/%3E%3Cpath d='M7 9l9 7-9 7' fill='none' stroke='%235fc4cb' stroke-width='3'/%3E%3Cpath d='M18 24h8' stroke='%2332858b' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preload" href="/fonts/FiraCode-VF.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/terminal.css">
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body class="terminal teal">
+  <header class="terminal-nav">
+    <div class="terminal-logo">
+      <div class="logo terminal-prompt">
+        <a href="/">sevis.fi</a>
+      </div>
+      <nav class="terminal-menu" aria-label="Main">
+        <ul>
+          <li><a href="/">CV</a></li>
+          <li><a href="/devlog/" aria-current="page">Devlog</a></li>
+          <li><a href="https://github.com/Sevi-S">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/severi-sevi-suonenlahti-817223184/">LinkedIn</a></li>
+          <li><a href="mailto:sevi@sevis.fi">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <main class="proj-heal">
+      <p class="back"><a href="/devlog/">&larr; all projects</a></p>
+      <header class="banner proj-heal">
+        <p class="kicker">~/devlog/healbot</p>
+        <h1>Heal Bot</h1>
+        <p class="sum">A healer-only RPG where you keep everyone alive. You play Mira, an ancient healer who refuses to fight, while your party attacks on its own. Real-time ATB combat, a tavern hub between roguelike runs, and no damage spells. Ever.</p>
+        <p class="meta"><span class="tag">Godot 4</span><span class="tag">2D pixel art</span><span class="tag">pre-alpha</span></p>
+      </header>
+
+      <article>
+      <h2>Heal Bot</h2>
+      <p>A healer-only RPG where you keep everyone alive.</p>
+
+      <h3>The Pitch</h3>
+      <p>You play as Mira, an ancient healer who refuses to fight. Your party of adventurers attacks on their own. Your job? Keep them breathing. Right spell, right time, right target.</p>
+
+      <h3>Lore</h3>
+      <p>Mira spent forty years mastering one thing: how to escape. She's unkillable, she always teleports out. Everything else came after. Now she collects spells obsessively, because she remembers what it's like to have nothing when someone is dying.</p>
+      <p>Three fighters follow her into dungeons. They swing swords and loose arrows. She watches health bars.</p>
+
+      <h3>How It Plays</h3>
+      <ul>
+        <li><strong>ATB combat</strong>: real-time with timers (think Final Fantasy). Your party auto-attacks. You cast heals, buffs, and debuffs.</li>
+        <li><strong>No damage spells.</strong> Ever. You keep people alive or you don't.</li>
+        <li><strong>Tavern hub</strong>: between runs, upgrade your party, buy spells, craft gear, read party banter.</li>
+        <li><strong>Roguelike structure</strong>: pick a quest, fight through encounters, earn materials, get stronger. Die and you're back at the tavern.</li>
+        <li><strong>Overworld events</strong>: random choices between fights. Help a stranger, open a trapped chest, pray at a shrine.</li>
+      </ul>
+
+      <h3>Style</h3>
+      <p>2D pixel art. Dark fantasy with warm tavern contrast. Old-school RPG feel, modern design sensibility. Solo dev project built in Godot 4.</p>
+
+      <img src="/devlog/healbot-screenshot.png" alt="Heal Bot screenshot">
+
+      <h3>Status</h3>
+      <p>In development. Pre-alpha playtest coming soon.</p>
+
+      </article>
+
+      <article>
+      <h2>Setting Up CI/CD for a Solo Godot Project (For Free)</h2>
+      <p>I spent an evening setting up automated testing and release builds for Heal Bot. The goal: push a tag, get tested binaries for Linux/Windows/macOS on GitHub Releases, and a Discord notification. All self-hosted, zero monthly cost.</p>
+
+      <h3>Why Bother?</h3>
+      <p>Solo dev doesn't mean solo QA. I have 47 automated tests that catch broken spells, corrupt saves, missing resources, and combat logic bugs. Every push to main runs them. If I break something at 2am, I know before my playtesters do.</p>
+
+      <h3>The Setup</h3>
+      <p>A Docker container on my TrueNAS NAS runs a GitHub Actions self-hosted runner. Inside: Fedora 41, Godot 4.5.1 headless, and export templates for all three platforms. It idles at ~50MB RAM and picks up jobs the moment GitHub dispatches them.</p>
+      <p>The pipeline:</p>
+<pre>Push to main → run 47 tests → pass/fail on GitHub
+Push a tag   → run tests → export builds → create GitHub Release → post to Discord</pre>
+      <p>Cross-compilation works out of the box. Linux, Windows, and macOS builds all export from the same Linux container. macOS builds are unsigned (playtesters right-click → Open), which is fine for now.</p>
+
+      <h3>The Test Framework</h3>
+      <p>I wrote a minimal test runner in GDScript with no external dependencies. Drop a <code>test_*.gd</code> file in the tests directory, add methods starting with <code>test_</code>, return true or an error string. Auto-discovered, runs headless, exits with code 0 or 1 for CI.</p>
+      <p>There's also a coverage guard: if I add a new spell <code>.tres</code> file without adding a corresponding test, CI fails and tells me what's untested. Forced accountability.</p>
+
+      <h3>Was It Worth It?</h3>
+      <p>For a solo project? Honestly, the tests are more valuable than the pipeline. Catching a broken save format or a spell that silently does nothing is hours of debugging saved. The release pipeline is just convenience on top.</p>
+      <p>But the real win: my playtest friend gets a Discord ping with download links the moment I tag a release. No "hey can you download this zip I uploaded somewhere." Professional workflow, hobby project.</p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <span>sevis.fi</span>
+      <span>plain HTML + CSS &middot; <a href="https://github.com/Sevi-S/sevis.fi">source</a></span>
+    </footer>
+  </div>
+</body>
+</html>

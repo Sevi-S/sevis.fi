@@ -28,64 +28,26 @@
       </nav>
     </div>
   </header>
+
   <div class="container">
     <main>
-      <p class="prompt"><span>$</span>tail devlog</p>
+      <p class="prompt"><span>$</span>ls devlog/</p>
       <h1>Devlog</h1>
+      <p class="intro">Notes from side projects, one page per project.</p>
 
-      <article>
-      <h2>Heal Bot</h2>
-      <p>A healer-only RPG where you keep everyone alive.</p>
+      <a class="banner card proj-gym" href="/devlog/gym-autobattler/">
+        <p class="kicker">~/devlog/gym-autobattler</p>
+        <h2>Gym Autobattler</h2>
+        <p class="sum">A gym tracker where every workout earns card packs. Collect fitness-themed fighters, build a squad and watch the autobattle play out on a hex board. An offline-first Flutter app with a deterministic rules engine, now in closed beta.</p>
+        <p class="meta"><span class="tag">Flutter</span><span class="tag">closed beta</span><span class="posts">1 post</span><span class="go">Read the devlog &rarr;</span></p>
+      </a>
 
-      <h3>The Pitch</h3>
-      <p>You play as Mira, an ancient healer who refuses to fight. Your party of adventurers attacks on their own. Your job? Keep them breathing. Right spell, right time, right target.</p>
-
-      <h3>Lore</h3>
-      <p>Mira spent forty years mastering one thing: how to escape. She's unkillable, she always teleports out. Everything else came after. Now she collects spells obsessively, because she remembers what it's like to have nothing when someone is dying.</p>
-      <p>Three fighters follow her into dungeons. They swing swords and loose arrows. She watches health bars.</p>
-
-      <h3>How It Plays</h3>
-      <ul>
-        <li><strong>ATB combat</strong>: real-time with timers (think Final Fantasy). Your party auto-attacks. You cast heals, buffs, and debuffs.</li>
-        <li><strong>No damage spells.</strong> Ever. You keep people alive or you don't.</li>
-        <li><strong>Tavern hub</strong>: between runs, upgrade your party, buy spells, craft gear, read party banter.</li>
-        <li><strong>Roguelike structure</strong>: pick a quest, fight through encounters, earn materials, get stronger. Die and you're back at the tavern.</li>
-        <li><strong>Overworld events</strong>: random choices between fights. Help a stranger, open a trapped chest, pray at a shrine.</li>
-      </ul>
-
-      <h3>Style</h3>
-      <p>2D pixel art. Dark fantasy with warm tavern contrast. Old-school RPG feel, modern design sensibility. Solo dev project built in Godot 4.</p>
-
-      <img src="/devlog/healbot-screenshot.png" alt="Heal Bot screenshot">
-
-      <h3>Status</h3>
-      <p>In development. Pre-alpha playtest coming soon.</p>
-
-      <p><a href="https://discord.gg/placeholder">Join the Discord</a></p>
-      </article>
-
-      <article>
-      <h2>Setting Up CI/CD for a Solo Godot Project (For Free)</h2>
-      <p>I spent an evening setting up automated testing and release builds for Heal Bot. The goal: push a tag, get tested binaries for Linux/Windows/macOS on GitHub Releases, and a Discord notification. All self-hosted, zero monthly cost.</p>
-
-      <h3>Why Bother?</h3>
-      <p>Solo dev doesn't mean solo QA. I have 47 automated tests that catch broken spells, corrupt saves, missing resources, and combat logic bugs. Every push to main runs them. If I break something at 2am, I know before my playtesters do.</p>
-
-      <h3>The Setup</h3>
-      <p>A Docker container on my TrueNAS NAS runs a GitHub Actions self-hosted runner. Inside: Fedora 41, Godot 4.5.1 headless, and export templates for all three platforms. It idles at ~50MB RAM and picks up jobs the moment GitHub dispatches them.</p>
-      <p>The pipeline:</p>
-<pre>Push to main → run 47 tests → pass/fail on GitHub
-Push a tag   → run tests → export builds → create GitHub Release → post to Discord</pre>
-      <p>Cross-compilation works out of the box. Linux, Windows, and macOS builds all export from the same Linux container. macOS builds are unsigned (playtesters right-click → Open), which is fine for now.</p>
-
-      <h3>The Test Framework</h3>
-      <p>I wrote a minimal test runner in GDScript with no external dependencies. Drop a <code>test_*.gd</code> file in the tests directory, add methods starting with <code>test_</code>, return true or an error string. Auto-discovered, runs headless, exits with code 0 or 1 for CI.</p>
-      <p>There's also a coverage guard: if I add a new spell <code>.tres</code> file without adding a corresponding test, CI fails and tells me what's untested. Forced accountability.</p>
-
-      <h3>Was It Worth It?</h3>
-      <p>For a solo project? Honestly, the tests are more valuable than the pipeline. Catching a broken save format or a spell that silently does nothing is hours of debugging saved. The release pipeline is just convenience on top.</p>
-      <p>But the real win: my playtest friend gets a Discord ping with download links the moment I tag a release. No "hey can you download this zip I uploaded somewhere." Professional workflow, hobby project.</p>
-      </article>
+      <a class="banner card proj-heal" href="/devlog/healbot/">
+        <p class="kicker">~/devlog/healbot</p>
+        <h2>Heal Bot</h2>
+        <p class="sum">A healer-only RPG where you keep everyone alive. You play Mira, an ancient healer who refuses to fight, while your party attacks on its own. Real-time ATB combat, a tavern hub between roguelike runs, and no damage spells. Ever.</p>
+        <p class="meta"><span class="tag">Godot 4</span><span class="tag">pre-alpha</span><span class="posts">2 posts</span><span class="go">Read the devlog &rarr;</span></p>
+      </a>
     </main>
 
     <footer class="foot">

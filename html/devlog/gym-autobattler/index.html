@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gym Autobattler · Devlog · Sevis site</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Devlog for Gym Autobattler, a gym tracker with a card autobattler as the reward layer.">
+  <meta name="theme-color" content="#1a170f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231a170f'/%3E%3Cpath d='M7 9l9 7-9 7' fill='none' stroke='%235fc4cb' stroke-width='3'/%3E%3Cpath d='M18 24h8' stroke='%2332858b' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="preload" href="/fonts/FiraCode-VF.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/terminal.css">
+  <link rel="stylesheet" href="/site.css">
+</head>
+<body class="terminal teal">
+  <header class="terminal-nav">
+    <div class="terminal-logo">
+      <div class="logo terminal-prompt">
+        <a href="/">sevis.fi</a>
+      </div>
+      <nav class="terminal-menu" aria-label="Main">
+        <ul>
+          <li><a href="/">CV</a></li>
+          <li><a href="/devlog/" aria-current="page">Devlog</a></li>
+          <li><a href="https://github.com/Sevi-S">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/severi-sevi-suonenlahti-817223184/">LinkedIn</a></li>
+          <li><a href="mailto:sevi@sevis.fi">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <main class="proj-gym">
+      <p class="back"><a href="/devlog/">&larr; all projects</a></p>
+      <header class="banner proj-gym">
+        <p class="kicker">~/devlog/gym-autobattler</p>
+        <h1>Gym Autobattler</h1>
+        <p class="sum">A gym tracker where every workout earns card packs. Collect fitness-themed fighters, build a squad and watch the autobattle play out on a hex board. An offline-first Flutter app with a deterministic rules engine, now in closed beta.</p>
+        <p class="meta"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">closed beta</span><a class="go" href="/game/">Landing page &rarr;</a></p>
+      </header>
+
+      <!-- Placeholder post. The motivation paragraph is Sevi's own words; the rest was drafted
+           by Kiro from the project docs and should be rewritten and expanded. -->
+      <article>
+      <h2>A gym tracker with a card battler on top</h2>
+      <p class="note">Work in progress: this is a placeholder post that will be expanded.</p>
+      <p>Gym Autobattler is a workout tracker where every session and every personal record earns card packs. The cards are fitness-themed fighters that you line up on a hex board and send into autobattles.</p>
+      <p>I wanted to build an app for myself, for tracking my gym gains in an engaging way, and I wanted it to reflect my love of card collecting (MTG). I think I've found the perfect mixture. Hopefully it can bring people from both sides together to promote healthy lifestyles and big gains.</p>
+
+      <h3>The Pitch</h3>
+      <p>Logging has to be quick, so the tracker comes first: a set table where you tick a set when it's done, live PR detection, an optional rest timer, saved routines and a CSV export. The game is the reward on top of it, not a replacement for it.</p>
+      <p>Training is what earns packs, and there are weekly and daily caps so nobody can grind them out. Your faction is a team and a look. It has nothing to do with what you train.</p>
+
+      <h3>The Factions</h3>
+      <ul>
+        <li><strong>The Swole Authority</strong>: heavy barbarians and siege beasts. Tank up and outlast.</li>
+        <li><strong>The Quick and the Dead-lift</strong>: scouts, rogues and sprinters. Rush in and burst them down.</li>
+        <li><strong>The Ministry of Flex</strong>: monks, druids and tacticians. Chain synergies and adapt.</li>
+      </ul>
+
+      <h3>Under the Hood</h3>
+      <ul>
+        <li><strong>Flutter, offline-first.</strong> Everything lives in a local SQLite database. Linux desktop first, then a browser beta, Android later.</li>
+        <li><strong>The rules are plain Dart.</strong> One folder with no Flutter or database imports, integer maths only, and a seeded random generator. The same input always gives the same battle, so a future server can replay a fight and get exactly what the phone showed.</li>
+        <li><strong>Scenarios.</strong> Small JSON files open the app in any state (a week in progress, a level 10 collection, a battle sandbox) on an in-memory database, so my real data is never touched while testing.</li>
+      </ul>
+
+      <h3>The Browser Beta</h3>
+      <p>The app also runs as a web app that behaves like an installed one on a phone. Every push runs the analyzer and the tests, including battle simulations that must stay deterministic and roughly fair between the two sides. A headless Chrome then loads the web build and clicks through the first-run flow as a new player.</p>
+      <p>That last test exists because of a bug that only showed up in the browser. Choosing a faction did nothing. The cause: the code asked for a random number below <code>1 &lt;&lt; 32</code>, which is 4294967296 on a phone or desktop but 0 once compiled to JavaScript. The error was swallowed, so the screen just sat there. Now actions show their errors, and the click-through test fails if the bug comes back.</p>
+
+      <h3>What's Next</h3>
+      <ul>
+        <li>Accounts and email signup for beta codes, which means a small server.</li>
+        <li>Art. The game should look colourful and cartoony, in the spirit of Clash of Clans or Fortnite. The cards are placeholders for now.</li>
+        <li>Design decisions that are still open: traits, faction passives, unit rarities, and how ranked play works.</li>
+        <li>Balance. The placeholder card pool is lopsided and needs tuning.</li>
+      </ul>
+      <p>For now there's a landing page at <a href="/game/">sevis.fi/game</a>.</p>
+      </article>
+    </main>
+
+    <footer class="foot">
+      <span>sevis.fi</span>
+      <span>plain HTML + CSS &middot; <a href="https://github.com/Sevi-S/sevis.fi">source</a></span>
+    </footer>
+  </div>
+</body>
+</html>
