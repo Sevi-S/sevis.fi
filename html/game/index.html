@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gym Autobattler · closed beta</title>
+<meta name="description" content="A gym tracker where every workout earns card packs for your autobattler squad. Closed beta, coming soon.">
+<meta name="theme-color" content="#f2efe6">
+<link rel="canonical" href="https://sevis.fi/game/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gym Autobattler · closed beta">
+<meta property="og:description" content="A gym tracker where every workout earns card packs for your autobattler squad.">
+<meta property="og:url" content="https://sevis.fi/game/">
+<style>
+  :root { --paper: #f2efe6; --ink: #111; --hot: #ff3b1f; --acid: #d7ff3a; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--paper); color: var(--ink);
+    font: 18px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; overflow-x: hidden; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  .bar { border-bottom: 3px solid var(--ink); }
+  .bar .wrap { display: flex; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: 14px; }
+  .bar a { text-decoration: none; }
+
+  .ticker { background: var(--ink); color: var(--acid); overflow: hidden; white-space: nowrap; border-bottom: 3px solid var(--ink); }
+  .ticker div { display: inline-block; padding: 10px 0; font-weight: 900; text-transform: uppercase; letter-spacing: .1em; font-size: 14px; animation: slide 28s linear infinite; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  .hero { padding: 56px 0 40px; position: relative; }
+  h1 { font-weight: 900; text-transform: uppercase; line-height: .84; letter-spacing: -.05em; font-size: clamp(3.6rem, 15.5vw, 12rem); }
+  h1 em { font-style: normal; color: var(--hot); }
+  h1 .hl { background: var(--acid); padding: 0 .08em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  h1 .l1 { position: relative; z-index: 1; }
+  .sticker { position: absolute; right: 0; top: 28px; transform: rotate(8deg); background: var(--hot); color: #fff; border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink);
+    padding: 10px 16px; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; font-size: 14px; }
+  .lead { font-size: clamp(1.1rem, 2.4vw, 1.5rem); font-weight: 600; max-width: 28em; margin-top: 28px; }
+
+  .signup { margin-top: 32px; border: 3px solid var(--ink); background: #fff; box-shadow: 8px 8px 0 var(--ink); padding: 18px; display: flex; gap: 12px; flex-wrap: wrap; max-width: 620px; }
+  .signup input { flex: 1 1 220px; border: 3px solid var(--ink); padding: 12px 14px; font: inherit; background: var(--paper); color: var(--ink); }
+  .signup button { border: 3px solid var(--ink); background: var(--acid); font: inherit; font-weight: 900; text-transform: uppercase; padding: 12px 20px; cursor: not-allowed; opacity: .6; }
+  .signup p { flex-basis: 100%; font-size: 14px; font-weight: 600; }
+
+  .artrow { display: grid; grid-template-columns: 2fr 1fr; gap: 0; border: 3px solid var(--ink); margin: 40px 0; background: #fff; }
+  .artrow > div { min-height: 260px; display: grid; place-items: center; font-weight: 900; text-transform: uppercase; letter-spacing: .1em; font-size: 14px;
+    background-image: repeating-linear-gradient(45deg, transparent 0 14px, rgba(0,0,0,.07) 14px 16px); }
+  .artrow > div + div { border-left: 3px solid var(--ink); background-color: var(--hot); color: #fff; }
+
+  h2 { font-weight: 900; text-transform: uppercase; letter-spacing: -.03em; font-size: clamp(2rem, 6vw, 3.6rem); line-height: .95; margin: 64px 0 24px; }
+  .row { display: grid; grid-template-columns: repeat(3, 1fr); border: 3px solid var(--ink); background: #fff; }
+  .row > div { padding: 24px; }
+  .row > div + div { border-left: 3px solid var(--ink); }
+  .num { display: inline-block; background: var(--ink); color: var(--acid); font-weight: 900; padding: 2px 10px; margin-bottom: 14px; }
+  .row h3 { font-weight: 900; text-transform: uppercase; font-size: 1.4rem; line-height: 1; letter-spacing: -.02em; margin-bottom: 10px; }
+  .row p { font-size: 1rem; }
+  .fac > div { position: relative; padding-top: 168px; }
+  .fac > div::before { content: "art"; position: absolute; left: 24px; right: 24px; top: 24px; height: 120px; border: 3px solid var(--ink); display: grid; place-items: center; font-weight: 900; text-transform: uppercase; letter-spacing: .12em; font-size: 12px; }
+  .fac > div:nth-child(1)::before { background: var(--hot); color: #fff; }
+  .fac > div:nth-child(2)::before { background: var(--acid); }
+  .fac > div:nth-child(3)::before { background: var(--ink); color: var(--paper); }
+
+  footer { border-top: 3px solid var(--ink); margin-top: 72px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 22px; padding-bottom: 36px; font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; }
+
+  @media (max-width: 800px) {
+    .sticker { position: static; display: inline-block; margin-bottom: 18px; }
+    .artrow, .row { grid-template-columns: 1fr; }
+    .artrow > div + div, .row > div + div { border-left: 0; border-top: 3px solid var(--ink); }
+    .artrow > div { min-height: 180px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .ticker div { animation: none; } }
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><span>Gym Autobattler</span><a href="https://sevis.fi/">sevis.fi &rarr;</a></div></div>
+<div class="ticker" aria-hidden="true"><div>Lift &#10022; Collect &#10022; Battle &#10022; Lift &#10022; Collect &#10022; Battle &#10022; Lift &#10022; Collect &#10022; Battle &#10022; Lift &#10022; Collect &#10022; Battle &#10022; Lift &#10022; Collect &#10022; Battle &#10022; Lift &#10022; Collect &#10022; Battle &#10022; </div></div>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="sticker">Closed beta</div>
+    <h1><span class="l1">Lift.</span><br><span class="hl">Collect.</span><br><em>Battle.</em></h1>
+    <p class="lead">A gym tracker where every workout earns card packs. Build a squad of ridiculous fitness fighters and send them into battle.</p>
+    <form class="signup" onsubmit="return false">
+      <input type="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email" disabled>
+      <button type="submit" disabled>Get a beta code</button>
+      <p>Beta signups open soon.</p>
+    </form>
+  </header>
+
+  <div class="artrow" role="img" aria-label="Key art placeholder"><div>Key art</div><div>Mascot</div></div>
+
+  <h2>How it works</h2>
+  <div class="row">
+    <div><span class="num">1</span><h3>Log your workout</h3><p>Fast set tracking with live personal records. Works offline, on your phone.</p></div>
+    <div><span class="num">2</span><h3>Earn card packs</h3><p>Gym sessions and new PRs unlock packs. Training is the only way to the good stuff.</p></div>
+    <div><span class="num">3</span><h3>Send in the squad</h3><p>Pick your fighters, set them on the board, watch the autobattle play out.</p></div>
+  </div>
+
+  <h2>Pick a side</h2>
+  <div class="row fac">
+    <div><h3>The Swole Authority</h3><p>Heavy barbarians and siege beasts. Tank up and outlast.</p></div>
+    <div><h3>The Quick and the <span style="white-space:nowrap">Dead-lift</span></h3><p>Scouts, rogues and sprinters. Rush in and burst them down.</p></div>
+    <div><h3>The Ministry of Flex</h3><p>Monks, druids and tacticians. Chain synergies and adapt.</p></div>
+  </div>
+</main>
+
+<footer><div class="wrap"><span>Working title. Made by Sevi.</span><span>Your faction has nothing to do with what you train.</span></div></footer>
+</body>
+</html>

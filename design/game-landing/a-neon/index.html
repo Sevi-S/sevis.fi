@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gym Autobattler · closed beta</title>
+<meta name="description" content="A gym tracker where every workout earns card packs for your autobattler squad. Closed beta, coming soon.">
+<meta name="theme-color" content="#07060d">
+<style>
+  :root {
+    --bg: #07060d; --ink: #ecebf5; --mute: #9b98b5;
+    --violet: #8b5cf6; --cyan: #22d3ee; --pink: #f472b6;
+    --line: rgba(255,255,255,.1);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font: 17px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh; overflow-x: hidden;
+    background-image:
+      radial-gradient(900px 500px at 15% -10%, rgba(139,92,246,.28), transparent 60%),
+      radial-gradient(800px 500px at 100% 10%, rgba(34,211,238,.18), transparent 60%),
+      linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-size: auto, auto, 48px 48px, 48px 48px;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 28px 0; font-size: 14px; color: var(--mute); }
+  nav .logo { color: var(--ink); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  nav .logo i { font-style: normal; background: linear-gradient(90deg, var(--violet), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  nav a { text-decoration: none; }
+  nav a:hover { color: var(--ink); }
+
+  .hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; padding: 56px 0 80px; }
+  .pill { display: inline-flex; gap: 10px; align-items: center; padding: 6px 14px; border: 1px solid var(--line); border-radius: 99px; font-size: 13px; color: var(--mute); background: rgba(255,255,255,.03); }
+  .pill b { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+  h1 { font-size: clamp(2.8rem, 8vw, 5.6rem); line-height: .98; letter-spacing: -.04em; margin: 22px 0 20px; }
+  h1 span { background: linear-gradient(100deg, var(--violet), var(--cyan) 55%, var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 1.15rem; color: var(--mute); max-width: 34em; }
+
+  .art { aspect-ratio: 4/5; border-radius: 28px; border: 1px solid var(--line); position: relative; overflow: hidden;
+    background: radial-gradient(circle at 30% 20%, rgba(139,92,246,.45), transparent 55%), radial-gradient(circle at 80% 80%, rgba(34,211,238,.35), transparent 55%), rgba(255,255,255,.03);
+    display: grid; place-items: center; color: var(--mute); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+  .art::before { content: ""; position: absolute; inset: 14px; border: 1px dashed rgba(255,255,255,.22); border-radius: 18px; }
+  .art::after { content: ""; position: absolute; width: 60%; aspect-ratio: 1; border-radius: 50%; background: conic-gradient(from 0deg, var(--violet), var(--cyan), var(--pink), var(--violet)); filter: blur(60px); opacity: .35; animation: spin 14s linear infinite; }
+  .art span { position: relative; z-index: 1; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  form { margin-top: 32px; display: flex; gap: 10px; flex-wrap: wrap; max-width: 460px; }
+  input { flex: 1 1 220px; padding: 14px 18px; border-radius: 14px; border: 1px solid var(--line); background: rgba(255,255,255,.05); color: var(--ink); font: inherit; }
+  input::placeholder { color: #6f6c8a; }
+  button { padding: 14px 22px; border-radius: 14px; border: 0; font: inherit; font-weight: 700; color: #07060d; background: linear-gradient(100deg, var(--violet), var(--cyan)); box-shadow: 0 0 28px rgba(139,92,246,.45); cursor: not-allowed; opacity: .55; }
+  .fine { flex-basis: 100%; font-size: 13px; color: var(--mute); }
+
+  h2 { font-size: .85rem; letter-spacing: .2em; text-transform: uppercase; color: var(--cyan); margin-bottom: 28px; font-weight: 600; }
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { padding: 26px; border-radius: 22px; border: 1px solid var(--line); background: rgba(255,255,255,.04); backdrop-filter: blur(8px); }
+  .card .n { font-size: .8rem; color: var(--violet); font-weight: 700; letter-spacing: .1em; }
+  .card h3 { font-size: 1.3rem; letter-spacing: -.01em; margin: 10px 0 8px; }
+  .card p { color: var(--mute); font-size: .98rem; }
+  .faction .tag { height: 120px; border-radius: 14px; margin-bottom: 18px; border: 1px dashed rgba(255,255,255,.2); display: grid; place-items: center; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+  .f1 .tag { background: linear-gradient(135deg, rgba(244,114,182,.25), transparent); }
+  .f2 .tag { background: linear-gradient(135deg, rgba(34,211,238,.25), transparent); }
+  .f3 .tag { background: linear-gradient(135deg, rgba(139,92,246,.3), transparent); }
+  footer { padding: 40px 0 56px; color: var(--mute); font-size: 14px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 800px) {
+    .hero { grid-template-columns: 1fr; padding-top: 24px; }
+    .art { aspect-ratio: 16/10; order: -1; }
+    .grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { .art::after { animation: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <span class="logo">Gym <i>Autobattler</i></span>
+    <a href="https://sevis.fi/">sevis.fi</a>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="pill"><b></b> Closed beta · coming soon</span>
+      <h1>Lift. Collect. <span>Battle.</span></h1>
+      <p class="lead">A gym tracker where every workout earns card packs. Build a squad of ridiculous fitness fighters and watch them brawl on a hex board.</p>
+      <form id="signup" onsubmit="return false">
+        <input type="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email" disabled>
+        <button type="submit" disabled>Get a beta code</button>
+        <p class="fine">Signups open soon. We'll only use your email to send your code.</p>
+      </form>
+    </div>
+    <div class="art" role="img" aria-label="Key art placeholder"><span>Key art</span></div>
+  </header>
+
+  <section>
+    <h2>How it works</h2>
+    <div class="grid">
+      <div class="card"><div class="n">01</div><h3>Log your workout</h3><p>Fast, no-nonsense set tracking with live personal records. Works offline, on your phone.</p></div>
+      <div class="card"><div class="n">02</div><h3>Earn card packs</h3><p>Gym sessions and new PRs unlock packs. Training is the only way to the good stuff.</p></div>
+      <div class="card"><div class="n">03</div><h3>Send in the squad</h3><p>Pick your fighters, set them on the board, and watch the autobattle play out.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Pick a faction</h2>
+    <div class="grid">
+      <div class="card faction f1"><div class="tag">Faction art</div><h3>The Swole Authority</h3><p>Heavy barbarians and siege beasts. Tank up and outlast.</p></div>
+      <div class="card faction f2"><div class="tag">Faction art</div><h3>The Quick and the <span style="white-space:nowrap">Dead-lift</span></h3><p>Scouts, rogues and sprinters. Rush in and burst them down.</p></div>
+      <div class="card faction f3"><div class="tag">Faction art</div><h3>The Ministry of Flex</h3><p>Monks, druids and tacticians. Chain synergies and adapt.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Working title. Made by Sevi.</span>
+    <span>Your faction has nothing to do with what you train.</span>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gym Autobattler · closed beta</title>
+<meta name="description" content="A gym tracker where every workout earns card packs for your autobattler squad. Closed beta, coming soon.">
+<meta name="theme-color" content="#ffd9c2">
+<style>
+  :root { --ink: #2b2150; --sun: #ffb347; --berry: #ff5d8f; --sky: #4fb3ff; --mint: #5be3b0; --cream: #fff8ef; }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: #cfe6ff; }
+  body { color: var(--ink); min-height: 100vh; overflow-x: hidden;
+    font: 18px/1.5 ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(180deg, #ffe3c9 0%, #ffd0e3 45%, #cfe6ff 100%); }
+  a { color: inherit; }
+  .wrap { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; font-weight: 800; }
+  nav .logo { font-size: 1.15rem; }
+  nav a { text-decoration: none; font-size: 15px; background: var(--cream); border: 3px solid var(--ink); border-radius: 99px; padding: 6px 16px; box-shadow: 0 3px 0 var(--ink); }
+
+  .hero { text-align: center; padding: 36px 0 24px; position: relative; }
+  .badge { display: inline-block; background: var(--mint); border: 3px solid var(--ink); border-radius: 99px; padding: 6px 18px; font-weight: 800; font-size: 14px; box-shadow: 0 4px 0 var(--ink); transform: rotate(-2deg); }
+  h1 { font-weight: 900; font-size: clamp(2.8rem, 9vw, 6rem); line-height: 1; letter-spacing: -.02em; margin: 26px 0 18px; text-shadow: 0 5px 0 rgba(255,255,255,.7); }
+  h1 .w1 { color: var(--berry); } h1 .w2 { color: #ff9d1f; } h1 .w3 { color: var(--sky); }
+  .lead { max-width: 30em; margin: 0 auto; font-size: 1.2rem; font-weight: 600; }
+
+  .signup { margin: 30px auto 0; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; max-width: 560px; }
+  .signup input { flex: 1 1 240px; padding: 14px 20px; font: inherit; font-weight: 700; color: var(--ink); background: #fff; border: 3px solid var(--ink); border-radius: 18px; }
+  .signup button { padding: 14px 26px; font: inherit; font-weight: 900; color: var(--ink); background: var(--sun); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 6px 0 var(--ink); cursor: not-allowed; opacity: .6; }
+  .signup p { flex-basis: 100%; font-size: 14px; font-weight: 700; }
+
+  .stage { margin: 44px auto 12px; max-width: 760px; aspect-ratio: 16/8; border: 4px solid var(--ink); border-radius: 32px; background: linear-gradient(180deg, #8fd3ff, #d5f1ff 70%, #b7f0c6 70%); box-shadow: 0 8px 0 var(--ink); display: grid; place-items: center; position: relative; overflow: hidden; }
+  .stage span { font-weight: 900; letter-spacing: .08em; text-transform: uppercase; font-size: 14px; background: var(--cream); border: 3px solid var(--ink); border-radius: 99px; padding: 6px 16px; }
+  .stage i { position: absolute; width: 70px; height: 70px; border: 4px solid var(--ink); border-radius: 22px; animation: bob 3.2s ease-in-out infinite; }
+  .stage i:nth-child(1) { left: 12%; bottom: 14%; background: var(--berry); }
+  .stage i:nth-child(2) { right: 14%; bottom: 20%; background: var(--sun); border-radius: 50%; animation-delay: -1s; }
+  .stage i:nth-child(3) { left: 44%; top: 12%; background: var(--mint); transform: rotate(12deg); animation-delay: -2s; }
+  @keyframes bob { 50% { translate: 0 -12px; } }
+
+  h2 { text-align: center; font-weight: 900; font-size: clamp(1.8rem, 5vw, 2.6rem); margin: 72px 0 26px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { background: var(--cream); border: 4px solid var(--ink); border-radius: 28px; padding: 24px; box-shadow: 0 7px 0 var(--ink); }
+  .card .ic { width: 52px; height: 52px; border: 3px solid var(--ink); border-radius: 16px; display: grid; place-items: center; font-weight: 900; font-size: 1.4rem; margin-bottom: 14px; }
+  .card:nth-child(1) .ic { background: var(--berry); color: #fff; }
+  .card:nth-child(2) .ic { background: var(--sun); }
+  .card:nth-child(3) .ic { background: var(--sky); color: #fff; }
+  .card h3 { font-size: 1.3rem; font-weight: 900; margin-bottom: 6px; }
+  .card p { font-weight: 600; font-size: 1rem; }
+  .fac .art { height: 130px; border: 3px dashed var(--ink); border-radius: 20px; margin-bottom: 16px; display: grid; place-items: center; font-weight: 800; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+  .fac .card:nth-child(1) .art { background: #ffc9d9; }
+  .fac .card:nth-child(2) .art { background: #ffe1a8; }
+  .fac .card:nth-child(3) .art { background: #bfe6ff; }
+
+  footer { text-align: center; padding: 64px 0 48px; font-weight: 700; font-size: 15px; }
+  footer span { display: block; margin-top: 6px; opacity: .75; }
+
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } .stage { aspect-ratio: 4/3; } }
+  @media (prefers-reduced-motion: reduce) { .stage i { animation: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><span class="logo">Gym Autobattler</span><a href="https://sevis.fi/">sevis.fi</a></nav>
+
+  <header class="hero">
+    <span class="badge">Closed beta · coming soon</span>
+    <h1><span class="w1">Lift.</span> <span class="w2">Collect.</span> <span class="w3">Battle!</span></h1>
+    <p class="lead">A gym tracker where every workout earns card packs. Build a squad of ridiculous fitness fighters and watch them brawl.</p>
+    <form class="signup" onsubmit="return false">
+      <input type="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email" disabled>
+      <button type="submit" disabled>Get a beta code</button>
+      <p>Signups open soon. We'll only use your email to send your code.</p>
+    </form>
+    <div class="stage" role="img" aria-label="Key art placeholder"><i></i><i></i><i></i><span>Key art</span></div>
+  </header>
+
+  <h2>How it works</h2>
+  <div class="grid">
+    <div class="card"><div class="ic">1</div><h3>Log your workout</h3><p>Fast set tracking with live personal records. Works offline, on your phone.</p></div>
+    <div class="card"><div class="ic">2</div><h3>Earn card packs</h3><p>Gym sessions and new PRs unlock packs. Training is the only way to the good stuff.</p></div>
+    <div class="card"><div class="ic">3</div><h3>Send in the squad</h3><p>Pick your fighters, set them on the board, and watch the autobattle play out.</p></div>
+  </div>
+
+  <h2>Pick a faction</h2>
+  <div class="grid fac">
+    <div class="card"><div class="art">Faction art</div><h3>The Swole Authority</h3><p>Heavy barbarians and siege beasts. Tank up and outlast.</p></div>
+    <div class="card"><div class="art">Faction art</div><h3>The Quick and the <span style="white-space:nowrap">Dead-lift</span></h3><p>Scouts, rogues and sprinters. Rush in and burst them down.</p></div>
+    <div class="card"><div class="art">Faction art</div><h3>The Ministry of Flex</h3><p>Monks, druids and tacticians. Chain synergies and adapt.</p></div>
+  </div>
+
+  <footer>Working title. Made by Sevi.<span>Your faction has nothing to do with what you train.</span></footer>
+</div>
+</body>
+</html>
