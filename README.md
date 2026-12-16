@@ -6,11 +6,16 @@
 
 ```
 html/
-├── index.html          # Main page (CV/portfolio)
-├── terminal.css        # Shared stylesheet (nav, typography, mobile)
+├── index.html          # Front page: CV
+├── terminal.css        # Terminal theme (nav, typography, mobile)
+├── site.css            # Site styling on top (flare, chips, cards, @font-face)
+├── fonts/              # Self-hosted Fira Code (SIL OFL, see OFL.txt)
+├── game/index.html     # Game landing page (poster style, own inline CSS)
 └── devlog/
     ├── index.html      # Devlog page (blog posts in <article> tags)
     └── healbot-screenshot.png
+design/
+└── game-landing/       # Landing page variants (neon, poster, sunrise). Not deployed.
 nginx/
 └── sevis.fi.conf       # nginx server block (TLS via Certbot)
 .github/workflows/
@@ -32,7 +37,7 @@ nginx/
 
 ### Edit styles
 
-All shared styles (nav, typography, responsive) live in `html/terminal.css`. Page-specific styles are in inline `<style>` blocks in each HTML file.
+Shared styles: `html/terminal.css` is the vendored terminal theme (do not restyle it), `html/site.css` holds this site's own styling. The game page is self-contained (inline CSS, no external requests). Keep the site free of third-party requests.
 
 The nav is responsive:
 - Desktop: fixed top-right
