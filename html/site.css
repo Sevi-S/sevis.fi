@@ -244,3 +244,27 @@ main.proj-heal article h3, main.proj-gym article h3 { color: var(--c); }
 }
 
 .note { color: var(--dim); font-size: 0.9rem; border-left: 2px solid var(--line); padding-left: 0.8rem; margin: 0 0 1.2rem; }
+
+/* Sign-up callout: a slim bar linking to the game landing page */
+.callout {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0 0 1.4rem;
+  padding: 0.7rem 1rem;
+  color: var(--foreground);
+  text-decoration: none;
+  border: 1px dashed var(--c);
+  background: color-mix(in srgb, var(--c) 10%, transparent);
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.callout:hover, .callout:focus-visible {
+  background: color-mix(in srgb, var(--c) 20%, transparent);
+  box-shadow: 4px 4px 0 color-mix(in srgb, var(--c) 70%, transparent);
+}
+.callout .cl-tag { padding: 0 0.6rem; border: 1px solid var(--c); color: var(--c); font-size: 0.85rem; white-space: nowrap; }
+.callout .cl-text { flex: 1; }
+.callout .cl-text strong { color: var(--c); }
+.callout .cl-dim { color: var(--dim); font-size: 0.9rem; }
+.callout .cl-go { color: var(--c); font-weight: 700; }
+@media (max-width: 600px) { .callout { flex-wrap: wrap; } .callout .cl-text { flex-basis: 100%; order: 3; } }
