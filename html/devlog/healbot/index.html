@@ -77,7 +77,7 @@
       <p>Solo dev doesn't mean solo QA. I have 47 automated tests that catch broken spells, corrupt saves, missing resources, and combat logic bugs. Every push to main runs them. If I break something at 2am, I know before my playtesters do.</p>
 
       <h3>The Setup</h3>
-      <p>A Docker container on my TrueNAS NAS runs a GitHub Actions self-hosted runner. Inside: Fedora 41, Godot 4.5.1 headless, and export templates for all three platforms. It idles at ~50MB RAM and picks up jobs the moment GitHub dispatches them.</p>
+      <p>A Docker container on a home server runs a GitHub Actions self-hosted runner. Inside: Fedora 41, Godot 4.5.1 headless, and export templates for all three platforms. It idles at ~50MB RAM and picks up jobs the moment GitHub dispatches them.</p>
       <p>The pipeline:</p>
 <pre>Push to main → run 47 tests → pass/fail on GitHub
 Push a tag   → run tests → export builds → create GitHub Release → post to Discord</pre>
