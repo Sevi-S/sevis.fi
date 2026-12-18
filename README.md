@@ -26,9 +26,20 @@ nginx/
 
 ### Add a devlog post
 
-1. Open `html/devlog/index.html`
-2. Add a new `<article>` block before or after existing ones
-3. Push to `main` — deploys automatically
+Each project has its own page under `html/devlog/<project>/index.html`.
+
+1. Open the project's page and add an `<article>` block with an `<h2>` title.
+2. Update the post count on the project's card in `html/devlog/index.html`.
+3. Push to `main`. Deploys automatically.
+
+### Add a devlog project
+
+1. Copy `html/devlog/healbot/index.html` to `html/devlog/<project>/index.html`
+   and change the header and posts. Put `class="proj-<name>"` on `<main>` and the
+   header.
+2. Add a `.proj-<name>` colour and a `::before` texture to `html/site.css`
+   (copy `.proj-heal` or `.proj-gym`).
+3. Add a card to `html/devlog/index.html` (copy an existing `a.banner.card`).
 
 ### Add a new page/subpath
 
