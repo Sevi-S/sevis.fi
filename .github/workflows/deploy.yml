@@ -4,36 +4,47 @@ on:
   push:
     branches: [main]
 
+# The site is uploaded to a staging folder first and swapped in only when the
+# upload is complete. A failed upload leaves the live site untouched. The
+# previous version stays in html.old until the next deploy, for a quick
+# rollback: mv html html.bad && mv html.old html
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
 
-      - name: Deploy site
+      - name: Prepare staging folder
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           script: |
-            rm -rf /var/www/sevis.fi/html/*
+            rm -rf /var/www/sevis.fi/html.new /var/www/sevis.fi/html.old
 
-      - name: Copy files
+      - name: Upload to staging
         uses: appleboy/scp-action@v0.1.7
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           source: "html/*"
-          target: /var/www/sevis.fi/
-          strip_components: 0
+          target: /var/www/sevis.fi/html.new
+          strip_components: 1
 
-      - name: Deploy nginx config
+      - name: Swap in the new version and reload nginx
         uses: appleboy/ssh-action@v1.0.3
         with:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
           script: |
+            set -e
+            cd /var/www/sevis.fi
+            # Never swap in an empty or broken upload.
+            test -f html.new/index.html
+            test -f html.new/site.css
+            mv html html.old
+            mv html.new html || { mv html.old html; exit 1; }
             sudo nginx -t && sudo systemctl reload nginx

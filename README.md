@@ -62,9 +62,14 @@ Drop them in the relevant directory (e.g. `html/devlog/`) and reference with an 
 
 ### What happens on push to `main`
 
-1. **Clean** — SSH into VPS, `rm -rf /var/www/sevis.fi/html/*` (removes stale files)
-2. **Copy** — SCP all files from `html/` to `/var/www/sevis.fi/html/`
-3. **Reload** — `nginx -t && systemctl reload nginx`
+1. **Prepare** — SSH into the VPS, remove `html.new` and `html.old` (never the live folder)
+2. **Upload** — SCP `html/*` to `/var/www/sevis.fi/html.new/`
+3. **Swap** — check `html.new` has `index.html` and `site.css`, then `html` becomes `html.old` and
+   `html.new` becomes `html`. If the upload failed or is incomplete, nothing is swapped and the live
+   site stays as it was. Then `nginx -t && systemctl reload nginx`.
+
+The previous version stays in `html.old` until the next deploy. Roll back on the VPS with
+`cd /var/www/sevis.fi && mv html html.bad && mv html.old html`.
 
 ### Secrets (GitHub repo settings)
 
@@ -76,7 +81,7 @@ Drop them in the relevant directory (e.g. `html/devlog/`) and reference with an 
 
 ### Important notes
 
-- Deploys wipe the html directory first, so deleted files are actually removed from the server
+- Deleted files disappear from the server on the next deploy (the whole folder is replaced)
 - No build step — files are served as-is
 - CSS may be cached by browsers after updates — hard refresh (Ctrl+Shift+R) to see changes
 - TLS is managed by Certbot on the VPS (auto-renews)
